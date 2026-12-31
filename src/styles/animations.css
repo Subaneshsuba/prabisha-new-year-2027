@@ -1,0 +1,126 @@
+/* ==========================================================================
+   PRABISHA — NEW YEAR 2027 · MOTION & KEYFRAMES
+   ========================================================================== */
+
+@keyframes shimmerFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes loadingSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.12) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+@keyframes giftFloat {
+  0%, 100% {
+    transform: rotateX(-16deg) rotateY(28deg) translateY(0);
+  }
+  50% {
+    transform: rotateX(-14deg) rotateY(33deg) translateY(-10px);
+  }
+}
+
+@keyframes giftBurst {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(22);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkLaunch {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  50% {
+    transform: translate3d(var(--petal-drift, 45px), 50vh, 0) rotate(185deg) rotateY(150deg);
+    opacity: var(--petal-opacity, 0.72);
+  }
+  90% {
+    opacity: calc(var(--petal-opacity, 0.72) * 0.7);
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-drift, 45px) * -0.4), 108vh, 0) rotate(360deg) rotateY(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--hx, 18px), -145px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.golden-star-animated {
+  animation: starTwinkle 4.5s ease-in-out infinite;
+}
+
+.heart-particle-dot {
+  position: absolute;
+  color: rgba(244, 200, 213, 0.8);
+  pointer-events: none;
+  animation: heartFloat var(--hd, 5.2s) ease-in-out var(--hdelay, 0s) infinite;
+}
